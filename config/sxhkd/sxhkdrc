@@ -7,7 +7,7 @@ super + Return
 	alacritty
 # program launcher
 super + @space
-	dmenu_run
+	dmenu_run -i -fn "JetBrainsMono NF Light-13" -nb "#050814" -nf "#EAF2FF" -sb "#387BFF" -sf "#EAF2FF"
 
 # make sxhkd reload its configuration files:
 super + Escape
@@ -118,3 +118,44 @@ super + alt + shift + {d,w,s,a}
 # move a floating window
 super + {a,s,w,d}
 	bspc node -v {-20 0,0 20,0 -20,20 0}
+
+#speaker volume Up/Down /mute
+
+XF86AudioRaiseVolume
+	pactl set-sink-volume @DEFAULT_SINK@ +5%
+XF86AudioLowerVolume
+	pactl set-sink-volume @DEFAULT_SINK@ -5%
+XF86AudioMute
+	pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+#mic
+XF86AudioMicMute
+	pactl set-source-mute @DEFAULT_SINK@ toggle
+
+#brightness key bindings
+
+XF86MonBrightnessUp
+	~/.config/scripts/brightness.sh up
+XF86MonBrightnessDown
+	~/.config/scripts/brightness.sh down
+
+#screenshots
+Print
+	scrot ~/Pictures/screenshots/%Y-%m-%d-%T-screenshot.png
+super+Print
+	scrot -s -f ~/Pictures/screenshots/%Y-%m-%d-%T-screenshot.png
+#firefox
+super+shift+b
+	/usr/bin/firefox
+
+#lock
+
+
+#ranger
+super + r 
+	alacritty -e ranger
+
+#telegram
+
+super + ctrl + t
+	/usr/bin/Telegram
